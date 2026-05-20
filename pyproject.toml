@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mimo-pal"
+version = "0.1.0"
+description = "Daily-life CLI agent powered by Xiaomi MiMo V2.5 Pro: morning briefs, agentic Q&A with tool use, and journaling reflection."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Carol Johnson", email = "carol@example.com" }]
+keywords = ["mimo", "ai-agent", "cli", "personal-assistant", "tool-use", "react"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Utilities",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "httpx>=0.27",
+  "click>=8.1",
+  "rich>=13.0",
+  "pydantic>=2.5",
+  "feedparser>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "respx>=0.21",
+  "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/caroljo0812/mimo-pal"
+Repository = "https://github.com/caroljo0812/mimo-pal"
+Issues = "https://github.com/caroljo0812/mimo-pal/issues"
+
+[project.scripts]
+mimo-pal = "mimo_pal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mimo_pal = ["data/*.json", "data/*.txt"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
